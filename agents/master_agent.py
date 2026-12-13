@@ -1,18 +1,53 @@
-
 import json
 import re
 
 from typing import TypedDict
  
 from langgraph.graph import StateGraph, END
-from config import GROQ_API_KEY, GROQ_MODEL
+ 
 
-from langchain_groq import ChatGroq
+ 
 
 from graph.employee_graph import ask_employee_assistant
 from rag.retriever import ask_hr_question
 
+
+
+
+
+
+# from langchain_ollama import ChatOllama
+
+ 
+# from config import (
+#     OLLAMA_MODEL,
+#     OLLAMA_BASE_URL
+# )
+ 
+
+
+ 
+# ----------------------------------
+# 1. Initialize LLM
+# ----------------------------------
+
+
+
+
+# Initialize Qwen3
+# llm = ChatOllama(
+#     model=OLLAMA_MODEL,
+#     base_url=OLLAMA_BASE_URL,
+#     temperature=0
+# )
+
+# ----------------------------------
+# 1. Initialize LLM
+# ----------------------------------
 from config import GROQ_API_KEY, GROQ_MODEL
+
+from langchain_groq import ChatGroq
+
 
 
 llm = ChatGroq(
@@ -20,9 +55,6 @@ llm = ChatGroq(
     api_key=GROQ_API_KEY,
     temperature=0
 )
-# ----------------------------------
-# 1. Initialize LLM
-# ----------------------------------
 
  
 

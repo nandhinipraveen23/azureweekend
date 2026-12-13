@@ -165,10 +165,7 @@ def create_employee_graph():
 
     workflow.set_entry_point("classify")
 
-    workflow.add_edge(
-        "classify",
-        "retrieve"
-    )
+    workflow.add_edge(  "classify",   "retrieve"  )
 
     workflow.add_edge(
         "retrieve",
@@ -199,3 +196,4 @@ def ask_employee_assistant(question):
     })
 
     return result
+

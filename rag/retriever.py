@@ -1,26 +1,19 @@
-from langchain_ollama import ChatOllama
 
-# from config import (
-#     OLLAMA_MODEL,
-#     OLLAMA_BASE_URL
-# )
+ 
+
+from rag.vector_store import get_vector_store
 from langchain_groq import ChatGroq
 
 from config import GROQ_API_KEY, GROQ_MODEL
-from rag.vector_store import get_vector_store
 
+ 
 
-# # Initialize Qwen3
-# llm = ChatOllama(
-#     model=OLLAMA_MODEL,
-#     base_url=OLLAMA_BASE_URL,
-#     temperature=0
-# )
 llm = ChatGroq(
     model=GROQ_MODEL,
     api_key=GROQ_API_KEY,
     temperature=0
 )
+
 
 def ask_hr_question(question):
 
@@ -109,3 +102,4 @@ def ask_hr_question(question):
         "answer": response.content,
         "sources": sources
     }
+

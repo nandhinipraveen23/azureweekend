@@ -1,7 +1,13 @@
 
+
 import streamlit as st
+
+
+
+from config import  GROQ_MODEL
+
+
  
-from config import GROQ_MODEL 
 
 from database.db import (
     get_all_employees,
@@ -10,18 +16,16 @@ from database.db import (
     get_department_salary
 )
 
-
 from graph.employee_graph import ask_employee_assistant
+
+from agents.master_agent import ask_master_assistant
+
+
 
 from pathlib import Path
 
 from rag.ingest import ingest_pdf
 from rag.retriever import ask_hr_question
-
-import streamlit as st
-
-from agents.master_agent import ask_master_assistant
-
 
 def ai_employee_chat():
 
@@ -127,7 +131,7 @@ def ai_employee_chat():
             "content": answer
 
         })
- 
+
 # Page configuration
 st.set_page_config(
     page_title="Employee Assistant RAG",
@@ -159,6 +163,7 @@ menu = st.sidebar.radio(
         "HR Document Assistant",
         "Analytics",
         "AI Employee Chat"
+
     ]
 )
 
@@ -166,17 +171,24 @@ menu = st.sidebar.radio(
 # Home page
 if menu == "Home":
 
-
-
     st.header("Dashboard")
 
     col1, col2, col3 = st.columns(3)
 
-    col1.metric("AI Model", GROQ_MODEL )
+    col1.metric(
+        "AI Model",
+        GROQ_MODEL
+    )
 
-    col2.metric( "AI Framework","LangGraph" )
+    col2.metric(
+        "AI Framework",
+        "LangGraph"
+    )
 
-    col3.metric( "RAG System", "ChromaDB"  )
+    col3.metric(
+        "RAG System",
+        "ChromaDB"
+    )
 
     st.info(
         "Our Employee Assistant will answer questions "
@@ -196,18 +208,7 @@ if menu == "Home":
     st.write("5. AI agent workflow")
 
 
-# elif menu == "Employee Management":
-
-#     st.header("Employee Management")
-
-#     st.info(
-#         "MySQL employee integration will be implemented on Day 2."
-#     )
-
-
-# EMPLOYEE MANAGEMENT
 elif menu == "Employee Management":
-
     st.title("👥 Employee Management")
 
     try:
@@ -286,16 +287,10 @@ elif menu == "Employee Management":
         st.error(f"Database error: {e}")
 
 
+   
 
 
-# elif menu == "HR Document Assistant":
 
-#     st.header("HR Document Assistant")
-
-#     st.info(
-#         "PDF upload and RAG implementation will be developed "
-         
-#     )
 elif menu == "HR Document Assistant":
 
     st.title("📚 HR Document Assistant")
@@ -430,16 +425,6 @@ elif menu == "HR Document Assistant":
                     st.error(f"RAG error: {e}")
 
 
-
-# elif menu == "Analytics":
-
-#     st.header("Employee Analytics")
-
-#     st.info(
-#         "Department and salary analytics will be added next."
-#     )
-
-# ANALYTICS
 elif menu == "Analytics":
 
     st.title("📊 Employee Analytics")
@@ -468,11 +453,9 @@ elif menu == "Analytics":
 
         st.error(f"Database error: {e}")
 
-# AI EMPLOYEE CHAT
+
+ # AI EMPLOYEE CHAT
 elif menu == "AI Employee Chat":
 
-     
-
     ai_employee_chat()
- 
 

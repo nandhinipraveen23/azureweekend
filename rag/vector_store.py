@@ -3,6 +3,16 @@ from pathlib import Path
 from langchain_chroma import Chroma
 from langchain_ollama import OllamaEmbeddings
 
+
+
+
+
+ 
+
+from langchain_groq import ChatGroq
+
+
+
 from config import (
     OLLAMA_BASE_URL,
     OLLAMA_EMBEDDING_MODEL

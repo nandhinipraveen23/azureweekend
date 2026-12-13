@@ -123,6 +123,7 @@ def get_department_salary():
 
 
 
+
 # Find highest-paid employee
 def get_highest_paid_employee():
 

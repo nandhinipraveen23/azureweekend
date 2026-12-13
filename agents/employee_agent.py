@@ -1,7 +1,19 @@
-from langchain_ollama import ChatOllama
-from langchain_groq import ChatGroq
+# from langchain_ollama import ChatOllama
+
 
 from config import GROQ_API_KEY, GROQ_MODEL
+
+from langchain_groq import ChatGroq
+
+
+
+llm = ChatGroq(
+    model=GROQ_MODEL,
+    api_key=GROQ_API_KEY,
+    temperature=0
+)
+
+
 # from config import (
 #     OLLAMA_MODEL,
 #     OLLAMA_BASE_URL
@@ -15,11 +27,7 @@ from config import GROQ_API_KEY, GROQ_MODEL
 #     temperature=0
 # )
 
-llm = ChatGroq(
-    model=GROQ_MODEL,
-    api_key=GROQ_API_KEY,
-    temperature=0
-)
+
 def classify_question(question):
 
     prompt = f"""

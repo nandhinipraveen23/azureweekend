@@ -1,4 +1,3 @@
-
 import os
 
 from dotenv import load_dotenv
@@ -16,26 +15,21 @@ MYSQL_DATABASE = os.getenv(
     "employee_assistant"
 )
 
-
 # Groq LLM
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
 
 GROQ_MODEL = os.getenv(
     "GROQ_MODEL",
     "openai/gpt-oss-120b"
 )
-
-
 # Ollama configuration
 OLLAMA_BASE_URL = os.getenv(
     "OLLAMA_BASE_URL",
     "http://localhost:11434"
 )
 
-# OLLAMA_MODEL = os.getenv(
-#     "OLLAMA_MODEL",
-#     "qwen3:1.7b"
-# )
+ 
 
 OLLAMA_EMBEDDING_MODEL = os.getenv(
     "OLLAMA_EMBEDDING_MODEL",
